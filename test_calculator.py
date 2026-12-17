@@ -1,4 +1,4 @@
-from calculator import add, subtraction, multiply, divide
+from calculator import add, subtraction, multiply, divide, CircleArea
 
 def test_add():
 	assert add(2, 3) == 5
@@ -19,3 +19,6 @@ def test_divide_eneven():
 	result =divide(a,b)
 	#assert
 	assert result ==2.5
+
+def test_CircleArea():
+        assert CircleArea(-4) == "Error"
