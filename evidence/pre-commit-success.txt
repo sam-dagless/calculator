@@ -1,0 +1,12 @@
+Pre-commit hook success test
+
+A commit was attempted using:
+git commit -m "Add evidence of pre-commit failure check"
+
+The pre-commit hook ran scripts/check.sh.
+All 7 tests passed.
+The hook displayed:
+All checks passed. Commit allowed.
+
+Commit created successfully:
+dc9b85d
