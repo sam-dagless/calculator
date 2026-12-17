@@ -1,0 +1,10 @@
+
+#!/usr/bin/env bash
+set -e
+
+echo "Running pre-commit checks..."
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+"$REPO_ROOT/scripts/check.sh"
+
+echo "All checks passed. Commit allowed."
