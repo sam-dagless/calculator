@@ -1,0 +1,11 @@
+Pre-commit hook failure test
+
+A temporary test named test_hook_failure.py was added.
+The commit was attempted using:
+git commit -m "Test pre-commit hook blocks failing tests"
+
+The pre-commit hook ran scripts/check.sh.
+Result: 1 test failed and 7 tests passed.
+The hook stopped the commit because the test failed.
+
+The temporary test was then removed.

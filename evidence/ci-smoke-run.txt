@@ -1,0 +1,2 @@
+Container smoke test: 3 succeeded, 0 failed.
+CSV comparison: passed after normalising line endings.
