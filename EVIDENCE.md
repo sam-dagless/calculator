@@ -55,16 +55,16 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: [commit 3487794. Suecssfcul github actionsrun: https://github.com/sam-dagless/calculator/actions/runs/50107990643. Workflow: calculator CI, run Cw batch calculator #22/]
+- Test gate, image build and smoke-test outcomes: [All 7 pyhton tests passed. the calculator:ci container image build successfully and the smoke test processed 3 records successfully]
+- Smoke fixture and expected-output check: [Used data/ci-smoke.csv and data/ci-smoke-expected.csv.the generated csv was compare against the expected output aftre normalising line endings. Evidnce: Evidence/ci-smoke-input.csv, evidence/ci-smoke-expected.csv, evidence/ci-smoke-results.csv and evidence/ci-smoke-run.txt.]
+- Failure handling: [THe workflow stops if python test fail, the container image cannot build, the batch command fails or the generated csv differs from the expected output]
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: [commit 3487794 on branch w-batch-calculator]
+- Documented setup and commands tried: [README reference currently documents the running calculator.py using python3 calculator.py. the batch processig, automated tests, pre-commited checks and container commands will be documented beofre the final submission]
+- Outcome and any limitations: [The original calculator and batch calculator have een tested. There were seven python tests that passed and the container smoke test successfully processed three recoreds. A fresh checkoutt of the final release commit is still required]
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
