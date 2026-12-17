@@ -17,30 +17,30 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [e60479f1ba0ded472455978bca128dcd250c7fc0]
-- Reused lab files, tests and examples: [The existing calculator.py and test_calculator.py files from the SCCM4910 calculator lab were reused. The original calculator functions and tests have been retained. The supplied coursework files batch_calculator.py, batch_runner.py and the data/ folder were also copied into the project as starter materials.]
-- Feature branch and PR: [name, URL and saved PR file in evidence/Feature branch: cw-batch-calculator ]
-- Self-review: [what you checked in the diff and the outcome]
+- Reused lab files, tests and examples: [ The supplied coursework files batch_calculator.py, batch_runner.py and the data/ folder were also copied into the project as starter materials.]
+- Feature branch and PR: [cw-batch-calculator,github.com/sam-dagless/calculator/pull/7, evidence/pull_request.png ]
+- Self-review: [checked the git diff, preserved the exsiting calculator functionality and confirmed all 7 test passed]
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: [R1 test_bathch_calculator.py/ test_batch_addition]
+- Expected result and actual failure: [expected result and actual failure: expeted(ok,5,) but at first got a error notIMpllementedError]
+- Before/fix commits: [5fe75b9 before fix, 3992894 after fix]
+- Failing/passing local runs: [python -m pytest -v initally 1 failed and 6 passed then 7 passed.Logs:evidence/local-before.txt and evidence/local-after.txt]
+- Failing/passing CI runs: [Failing run: https:/github.com/sam-dagless/calculator/actions/run/50077926846, commit 1 cfa6dc. screenshot evidence/ci-before-failure.png successfu run URL and commit still adding/]
+- CI diagnosis: [Push event, Ubuntu runner, tests job, run the test step. Eroor NotImplementedError]
+- Cause and implementation fix: [The function was incomplete. I iplemented input validation, erro handling and the 4 arithmatic operations. all 7 tests now pass]
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: [scripts/check.sh , used locally using ./scripts/check.sh and by the pre-commit hook]
+- Prerequisites and hook installation: [Python environment with pytest installed. Run chmod +x scripts/check .gitignore/pre-commit and git config core.hookPath .gitignore]
+- Blocked commit attempt: [Attempted commit "Test pre-commit hook blocks failing tests2 . The hook ran 8 test; 1 failed on purpose and 7 passed so that the commit was blocked.Base commit: 3992894. Temporary change; test_hook_failure.py]
+- Permitted commit after the fix: [All 7 test passed and the hook allowed the commit.commit: dc9b85d. A futher evidence commit was created; 780c7ad]
+- Hook limitations and independent CI checks: [A developer can bypass loacl hooks, so they are not a security guaranted. Github actions independanlty runs the test on the push and pull requests]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
